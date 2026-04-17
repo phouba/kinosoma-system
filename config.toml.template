@@ -1,0 +1,60 @@
+# Kinosoma — Configuration globale
+# Copier ce fichier vers config.toml (à la racine du vault) et adapter les chemins.
+# config.toml est gitignored — ne jamais committer de chemins personnels.
+
+[paths]
+# Racines
+vault   = "~/Library/Mobile Documents/com~apple~CloudDocs/<votre-vault>"
+data    = "~/<votre-vault>-data"
+backup  = "/Volumes/<disque-externe>/<votre-vault>-backup"
+
+# Données lourdes (hors iCloud)
+fulltext = "~/<votre-vault>-data/fulltext"
+registry = "~/<votre-vault>-data/registry.db"
+
+# Contenu versionné (iCloud + Git)
+wiki        = "~/Library/Mobile Documents/com~apple~CloudDocs/<votre-vault>/wiki"
+productions = "~/Library/Mobile Documents/com~apple~CloudDocs/<votre-vault>/productions"
+
+# Sources externes
+zotero_storage  = "~/Zotero/storage"
+readwise_cache  = "~/<votre-vault>-data/readwise_cache"
+
+[wikis]
+# Wikis actifs — sous-dossiers de wiki/
+active  = ["general"]
+default = "general"
+
+[extraction]
+default_tool              = "pymupdf4llm"   # pymupdf4llm | marker | docling | markitdown
+extract_images_by_default = false
+extract_tables_by_default = false
+ocr_engine                = "tesseract"     # glm-ocr | tesseract | rapidocr
+ocr_languages             = ["eng"]
+
+[extraction.tools]
+pymupdf4llm = { binary = "python", module = "pymupdf4llm" }
+marker      = { binary = "marker_single" }
+docling     = { binary = "python", module = "docling" }
+markitdown  = { binary = "markitdown" }
+glm_ocr     = { endpoint = "http://localhost:11973" }
+
+[partition]
+zotero_prefix_length  = 2     # AB/ABCD1234.md
+readwise_partitioned  = false
+youtube_partitioned   = false
+
+[archive]
+keep_previous_versions  = true
+archive_retention_days  = 30
+
+[rag]
+# Phase 5 — désactivé par défaut
+enabled          = false
+scope            = "wiki"
+embeddings_model = "all-MiniLM-L6-v2"
+
+[git]
+vault_remote      = "<votre-compte>/kinosoma"
+system_remote     = "<votre-compte>/kinosoma-system"
+autocommit_script = "~/scripts/autocommit_kinosoma.sh"
